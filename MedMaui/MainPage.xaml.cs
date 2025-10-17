@@ -31,6 +31,19 @@ namespace MedMaui
             Shell.Current.GoToAsync("//Appointment");
         }
 
+        private void ReadAClicked(object sender, EventArgs e)
+        {
+            Shell.Current.GoToAsync("//ReadA");
+        }
+        private void ReadPClicked(object sender, EventArgs e)
+        {
+            Shell.Current.GoToAsync("//ReadP");
+        }
+        private void ReadDClicked(object sender, EventArgs e)
+        {
+            Shell.Current.GoToAsync("//ReadD");
+        }
+
         private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
         {
             (BindingContext as MainViewModel).Refresh();

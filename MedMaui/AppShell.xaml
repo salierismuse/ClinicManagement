@@ -27,5 +27,20 @@
         ContentTemplate="{DataTemplate view:AppointmentView}"
         Route="Appointment" />
 
+    <ShellContent
+        Title="Doctors"
+        ContentTemplate="{DataTemplate view:ReadDoctor}"
+        Route="ReadD" />
+
+    <ShellContent
+        Title="Appointments"
+        ContentTemplate="{DataTemplate view:ReadAppointment}"
+        Route="ReadA" />
+
+    <ShellContent
+        Title="Patients"
+        ContentTemplate="{DataTemplate view:ReadPatient}"
+        Route="ReadP" />
+
 
 </Shell>

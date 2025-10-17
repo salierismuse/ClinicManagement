@@ -25,8 +25,8 @@ public partial class DoctorView : ContentPage
         Shell.Current.GoToAsync("//MainPage");
     }
 
-	private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
-	{
+    private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
+    {
         BindingContext = new Doctor();
     }
 }

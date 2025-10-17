@@ -2,19 +2,18 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MedMaui.Views.AppointmentView"
-             Title="AppointmentView">
+             Title="AppointmentView"
+            NavigatedTo="ContentPage_NavigatedTo">
     <VerticalStackLayout>
-        <Label Text="ID"/>
-        <Entry Text="{Binding Id}"/>
-        <Label Text="Doctor"/>
-        <Entry Text="{Binding Doctor}"/>
-        <Label Text="License Number"/>
-        <Entry Text="{Binding DateTime}"/>
-        <DatePicker Date="{Binding StartTime}"/>
-        <TimePicker Time="{Binding AppointmentTime}" />
-
-
-            <Button Text="Cancel" Clicked="CancelClicked"/>
+        <Label Text="Select Doctor"/>
+        <Picker x:Name="DoctorPicker"
+                ItemsSource="{Binding Doctors}"
+                ItemDisplayBinding="{Binding Display}"/>
+        <Label Text="Appointment Date"/>
+        <DatePicker x:Name="AppointmentDatePicker"/>
+        <Label Text="Appointment Time"/>
+        <TimePicker x:Name="AppointmentTimePicker"/>
+        <Button Text="Cancel" Clicked="CancelClicked"/>
         <Button Text="Ok" Clicked="OkClicked"/>
     </VerticalStackLayout>
 </ContentPage>

@@ -21,11 +21,22 @@ namespace MedMaui.ViewModels
                     return new ObservableCollection<Doctor?>(DoctorServiceProxy.Current.Doctors);
                 }
         }
-    public void Refresh()
+
+        public ObservableCollection<Appointment?> Appointments
         {
-            NotifyPropertyChanged("Doctors");
+            get
+            {
+                // list to collection
+                return new ObservableCollection<Appointment?>(AppointmentServiceProxy.Current.Appointments);
+            }
         }
-    public Doctor SelectedDoctor { get; set; }
+        public void Refresh()
+        {
+            NotifyPropertyChanged(nameof(Doctors));
+            NotifyPropertyChanged(nameof(Appointments));
+            NotifyPropertyChanged(nameof(Patients));
+        }
+        public Doctor SelectedDoctor { get; set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -34,5 +45,25 @@ namespace MedMaui.ViewModels
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));  
     }
+
+    public ObservableCollection<Patient?> Patients
+    {
+        get
+        {
+            return new ObservableCollection<Patient?>(PatientServiceProxy.Current.Patients);
+        }
+    }
+
+    public void RefreshPatients()
+    {
+        NotifyPropertyChanged(nameof(Patients));
+    }
+
+    public void RefreshAppointments()
+        {
+            NotifyPropertyChanged(nameof(Appointments));
+        }
+
+    public Patient SelectedPatient { get; set; }
     }
 }

@@ -39,9 +39,21 @@ namespace Library.Medical.Services
 
         public Appointment? AddOrUpdate(Appointment? appointment)
         {
-            if (appointment == null)
+            if (appointment == null || appointment.doc == null)
             {
                 return null;
+            }
+
+            // conflict: same doctor + same DATE + same HOUR (ignore minutes/seconds), different record
+            bool conflict = appointments.Any(a => a != null
+                && (a!.Id != appointment.Id)
+                && a.doc?.Id == appointment.doc.Id
+                && a.Time.Date == appointment.Time.Date
+                && a.Time.Hour == appointment.Time.Hour);
+
+            if (conflict)
+            {
+                return null; // do not add or update
             }
 
             if (appointment.Id <= 0)

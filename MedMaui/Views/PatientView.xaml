@@ -2,10 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MedMaui.Views.PatientView"
-             Title="PatientView">
+             x:Name="ThisPage"
+             Title="PatientView"
+             NavigatedTo="ContentPage_NavigatedTo">
     <VerticalStackLayout>
-        <Label Text="ID"/>
-        <Entry Text="{Binding Id}"/>
         <Label Text="Name"/>
         <Entry Text="{Binding Name}"/>
         <Label Text="Address"/>
@@ -17,6 +17,12 @@
         <Label Text="Gender"/>
         <Entry Text="{Binding Gender}"/>
 
+        <Label Text="MEDICAL NOTES"/>
+        <Label Text="Diagnostics"/>
+        <Entry Text="{Binding Source={x:Reference ThisPage}, Path=NoteDraft.Diagnoses}"/>
+        <Label Text="Medication"/>
+
+        <Entry Text="{Binding Source={x:Reference ThisPage}, Path=NoteDraft.Medication}"/>
 
         <Button Text="Cancel" Clicked="CancelClicked"/>
         <Button Text="Ok" Clicked="OkClicked"/>

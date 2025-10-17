@@ -14,38 +14,12 @@
                 Text="Medical System"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
-
-            <ListView
-                ItemsSource="{Binding Doctors}"
-                SelectedItem="{Binding SelectedDoctor}"
-                >
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="5*"/>
-                                    <ColumnDefinition/>
-                                </Grid.ColumnDefinitions>
-                                <Label Text="{Binding Display}" Grid.Column="0"/>
-                                <Grid  Grid.Column="1">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition/>
-                                        <ColumnDefinition/>
-                                    </Grid.ColumnDefinitions>
-                                    <Button Text="Edit"  Grid.Column="0"/>
-                                    <Button Text="Delete"  Grid.Column="1"/>
-                                </Grid>
-                                
-                            </Grid>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-
             <Button Text="Add/Update Doctor" Clicked="ReadClicked"/>
             <Button Text="Add/Update Patient" Clicked="PatientClicked"/>
             <Button Text="Add/Update Appointment" Clicked="AppointmentClicked"/>
+            <Button Text="Read/Delete Doctor" Clicked="ReadDClicked"/>
+            <Button Text="Read/Delete Patient" Clicked="ReadPClicked"/>
+            <Button Text="Read/Delete Appointment" Clicked="ReadAClicked"/>
         </VerticalStackLayout>
     </ScrollView>
 
