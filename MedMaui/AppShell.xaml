@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MedMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MedMaui"
+    xmlns:view="clr-namespace:MedMaui.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="MedMaui">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+    <ShellContent
+        Title="DoctorInfo"
+        ContentTemplate="{DataTemplate view:DoctorView}"
+        Route="Doctor" />
+
+    <ShellContent
+        Title="PatientInfo"
+        ContentTemplate="{DataTemplate view:PatientView}"
+        Route="Patient" />
+
+    <ShellContent
+        Title="AppointmentInfo"
+        ContentTemplate="{DataTemplate view:AppointmentView}"
+        Route="Appointment" />
+
+
+</Shell>

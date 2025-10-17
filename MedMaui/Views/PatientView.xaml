@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MedMaui.Views.PatientView"
+             Title="PatientView">
+    <VerticalStackLayout>
+        <Label Text="ID"/>
+        <Entry Text="{Binding Id}"/>
+        <Label Text="Name"/>
+        <Entry Text="{Binding Name}"/>
+        <Label Text="Address"/>
+        <Entry Text="{Binding Address}"/>
+        <Label Text="Birthday"/>
+        <DatePicker Date="{Binding Birthday}"/>
+        <Label Text="Race"/>
+        <Entry Text="{Binding Race}"/>
+        <Label Text="Gender"/>
+        <Entry Text="{Binding Gender}"/>
+
+
+        <Button Text="Cancel" Clicked="CancelClicked"/>
+        <Button Text="Ok" Clicked="OkClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

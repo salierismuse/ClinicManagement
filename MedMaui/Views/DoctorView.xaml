@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MedMaui.Views.DoctorView"
+             Title="DoctorView"
+             NavigatedTo="ContentPage_NavigatedTo">
+
+    
+    <VerticalStackLayout>
+        <Label Text="Name"/>
+        <Entry Text="{Binding Name}"/>
+        <Label Text="ID"/>
+        <Entry Text="{Binding Id}"/>
+        <Label Text="License Number"/>
+        <Entry Text="{Binding LicenseNum}"/>
+        <Label Text="Graduation Date"/>
+        <Entry Text="{Binding GraduationDate}"/>
+        <Label Text="Specializations"/>
+        <Entry Text="{Binding Specializations}"/>
+        <Button Text="Cancel" Clicked="CancelClicked"/>
+        <Button Text="Ok" Clicked="OkClicked"/>
+    </VerticalStackLayout>
+
+</ContentPage>
+   
