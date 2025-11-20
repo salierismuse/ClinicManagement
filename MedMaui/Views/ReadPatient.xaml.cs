@@ -1,6 +1,8 @@
 using Library.Medical.Models;
 using Library.Medical.Services;
 using MedMaui.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
+
 namespace MedMaui.Views;
 public partial class ReadPatient : ContentPage
 {
@@ -8,21 +10,31 @@ public partial class ReadPatient : ContentPage
     public ReadPatient()
     {
         InitializeComponent();
-        viewModel = new MainViewModel();
+        var services = Application.Current?.Handler?.MauiContext?.Services;
+        viewModel = services?.GetService<MainViewModel>() ?? throw new InvalidOperationException("MainViewModel not registered");
         BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (viewModel != null)
+        {
+            await viewModel.LoadPatientsAsync();
+        }
+    }
+
     private void CancelClicked(object sender, EventArgs e)
     {
         Shell.Current.GoToAsync("//MainPage");
     }
-    private void DeleteClicked(object sender, EventArgs e)
+    private async void DeleteClicked(object sender, EventArgs e)
     {
         var button = sender as Button;
         var patient = button?.CommandParameter as Patient;
-        if (patient != null)
+        if (patient != null && viewModel != null)
         {
-            PatientServiceProxy.Current.Delete(patient.Id);
-            viewModel.RefreshPatients();
+            await viewModel.DeletePatientAsync(patient.Id);
         }
     }
 }

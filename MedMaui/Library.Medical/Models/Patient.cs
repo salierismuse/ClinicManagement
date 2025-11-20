@@ -12,14 +12,13 @@ namespace Library.Medical.Models
         public string? Race { get; set; }
         public string? Gender { get; set; }
 
-        // Initialize so MedicalNotes[0] is safe to check
         public List<MedicalNotes> MedicalNotes { get; set; } = new();
 
         public string Display => ToString();
 
         public override string ToString()
         {
-            // Safely include the first note (uses the Display *property*)
+
             var notesPart = (MedicalNotes.Count > 0)
                 ? $" - {MedicalNotes[0].Display}"
                 : "";

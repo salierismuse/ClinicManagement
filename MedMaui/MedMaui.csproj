@@ -20,6 +20,15 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
+		<!-- Disable generation of specific assembly attributes to avoid duplicates -->
+		<GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+		<GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+		<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+		<GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+		<GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+		<GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+		<GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+
 		<!-- Display name -->
 		<ApplicationTitle>MedMaui</ApplicationTitle>
 
@@ -67,8 +76,8 @@
 	  <MauiCss Remove="Library.Medical\Services\**" />
 	  <MauiXaml Remove="Library.Medical\Models\**" />
 	  <MauiXaml Remove="Library.Medical\Services\**" />
-	  <None Remove="Library.Medical\Models\**" />
-	  <None Remove="Library.Medical\Services\**" />
+	  <None Remove="Library.Medical.Models\**" />
+	  <None Remove="Library.Medical.Services\**" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -79,6 +88,7 @@
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

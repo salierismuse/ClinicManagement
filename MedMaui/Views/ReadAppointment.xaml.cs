@@ -1,7 +1,7 @@
-
 using Library.Medical.Models;
 using Library.Medical.Services;
 using MedMaui.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MedMaui.Views;
 
@@ -11,7 +11,8 @@ public partial class ReadAppointment : ContentPage
     public ReadAppointment()
     {
         InitializeComponent();
-        viewModel = new MainViewModel();
+        var services = Application.Current?.Handler?.MauiContext?.Services;
+        viewModel = services?.GetService<MainViewModel>() ?? throw new InvalidOperationException("MainViewModel not registered");
         BindingContext = viewModel; 
     }
     private void CancelClicked(object sender, EventArgs e)

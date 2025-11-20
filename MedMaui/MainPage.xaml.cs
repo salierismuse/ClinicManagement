@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using MedMaui.ViewModels;
 using Microsoft.Maui.Controls;
+using Microsoft.Extensions.DependencyInjection;
 
 
 namespace MedMaui
@@ -12,7 +13,8 @@ namespace MedMaui
         public MainPage()
         {
             InitializeComponent();
-            BindingContext = new ViewModels.MainViewModel();
+            var services = Application.Current?.Handler?.MauiContext?.Services;
+            BindingContext = services?.GetService<MainViewModel>() ?? new ViewModels.MainViewModel(services?.GetService<Library.Medical.Services.IPatientApi>() ?? throw new InvalidOperationException("IPatientApi missing"));
 
         }
 
@@ -44,9 +46,13 @@ namespace MedMaui
             Shell.Current.GoToAsync("//ReadD");
         }
 
-        private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
+        private async void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
         {
-            (BindingContext as MainViewModel).Refresh();
+            if (BindingContext is MainViewModel vm)
+            {
+                await vm.LoadPatientsAsync();
+                vm.Refresh();
+            }
         }
 
     }

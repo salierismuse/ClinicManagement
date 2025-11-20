@@ -44,7 +44,7 @@ namespace Library.Medical.Services
                 return null;
             }
 
-            // conflict: same doctor + same DATE + same HOUR (ignore minutes/seconds), different record
+           
             bool conflict = appointments.Any(a => a != null
                 && (a!.Id != appointment.Id)
                 && a.doc?.Id == appointment.doc.Id
@@ -53,7 +53,7 @@ namespace Library.Medical.Services
 
             if (conflict)
             {
-                return null; // do not add or update
+                return null; 
             }
 
             if (appointment.Id <= 0)

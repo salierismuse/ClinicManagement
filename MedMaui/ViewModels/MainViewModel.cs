@@ -13,57 +13,94 @@ namespace MedMaui.ViewModels
 {
     public class MainViewModel : INotifyPropertyChanged
     {
-      public ObservableCollection<Doctor?> Doctors
+        private readonly IPatientApi _patientApi;
+
+        public MainViewModel(IPatientApi patientApi)
+        {
+            _patientApi = patientApi;
+            Patients = new ObservableCollection<Patient?>();
+        }
+
+        // Doctors and Appointments remain backed by existing in-process proxies
+        public ObservableCollection<Doctor?> Doctors
         {
             get
-                {
-                    // list to collection
-                    return new ObservableCollection<Doctor?>(DoctorServiceProxy.Current.Doctors);
-                }
+            {
+                return new ObservableCollection<Doctor?>(DoctorServiceProxy.Current.Doctors);
+            }
         }
 
         public ObservableCollection<Appointment?> Appointments
         {
             get
             {
-                // list to collection
                 return new ObservableCollection<Appointment?>(AppointmentServiceProxy.Current.Appointments);
             }
         }
+
+        public ObservableCollection<Patient?> Patients { get; }
+
+        public async Task LoadPatientsAsync(string? query = null)
+        {
+            try
+            {
+                var list = await _patientApi.GetAllAsync(query);
+                Patients.Clear();
+                foreach (var p in list)
+                    Patients.Add(p);
+                NotifyPropertyChanged(nameof(Patients));
+            }
+            catch
+            {
+                // fallback: use in-process proxy if API fails
+                Patients.Clear();
+                foreach (var p in PatientServiceProxy.Current.Patients)
+                    Patients.Add(p);
+                NotifyPropertyChanged(nameof(Patients));
+            }
+        }
+
+        public async Task CreateOrUpdatePatientAsync(Patient patient)
+        {
+            if (patient == null) return;
+            if (patient.Id <= 0)
+                await _patientApi.CreateAsync(patient);
+            else
+                await _patientApi.UpdateAsync(patient.Id, patient);
+
+            await LoadPatientsAsync();
+        }
+
+        public async Task DeletePatientAsync(int id)
+        {
+            try
+            {
+                await _patientApi.DeleteAsync(id);
+            }
+            catch
+            {
+                // fallback: in-process delete
+                PatientServiceProxy.Current.Delete(id);
+            }
+            await LoadPatientsAsync();
+        }
+
         public void Refresh()
         {
             NotifyPropertyChanged(nameof(Doctors));
             NotifyPropertyChanged(nameof(Appointments));
             NotifyPropertyChanged(nameof(Patients));
         }
+
         public Doctor SelectedDoctor { get; set; }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-
-    private void NotifyPropertyChanged([CallerMemberName] string propertyName = "")
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));  
-    }
-
-    public ObservableCollection<Patient?> Patients
-    {
-        get
+        private void NotifyPropertyChanged([CallerMemberName] string propertyName = "")
         {
-            return new ObservableCollection<Patient?>(PatientServiceProxy.Current.Patients);
-        }
-    }
-
-    public void RefreshPatients()
-    {
-        NotifyPropertyChanged(nameof(Patients));
-    }
-
-    public void RefreshAppointments()
-        {
-            NotifyPropertyChanged(nameof(Appointments));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-    public Patient SelectedPatient { get; set; }
+        public Patient SelectedPatient { get; set; }
     }
 }

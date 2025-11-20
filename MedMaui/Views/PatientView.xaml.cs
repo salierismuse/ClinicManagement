@@ -1,5 +1,6 @@
 using Library.Medical.Models;
 using Library.Medical.Services;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MedMaui.Views;
 
@@ -13,11 +14,16 @@ public partial class PatientView : ContentPage
     }
     private MedicalNotes _noteDraft = new();
 
+    private MedMaui.ViewModels.MainViewModel? _mainVm;
+
     public PatientView()
     {
         InitializeComponent();
         BindingContext = new Patient();
         NoteDraft = new MedicalNotes();
+
+        var services = Application.Current?.Handler?.MauiContext?.Services;
+        _mainVm = services?.GetService<MedMaui.ViewModels.MainViewModel>();
     }
 
     private void CancelClicked(object sender, EventArgs e)
@@ -25,12 +31,12 @@ public partial class PatientView : ContentPage
         Shell.Current.GoToAsync("//MainPage");
     }
 
-    private void OkClicked(object sender, EventArgs e)
+    private async void OkClicked(object sender, EventArgs e)
     {
         var patient = BindingContext as Patient;
         if (patient == null)
         {
-            Shell.Current.GoToAsync("//MainPage");
+            await Shell.Current.GoToAsync("//MainPage");
             return;
         }
 
@@ -59,8 +65,17 @@ public partial class PatientView : ContentPage
             }
         }
 
-        PatientServiceProxy.Current.AddOrUpdate(patient);
-        Shell.Current.GoToAsync("//MainPage");
+        if (_mainVm != null)
+        {
+            await _mainVm.CreateOrUpdatePatientAsync(patient);
+        }
+        else
+        {
+            // fallback
+            Library.Medical.Services.PatientServiceProxy.Current.AddOrUpdate(patient);
+        }
+
+        await Shell.Current.GoToAsync("//MainPage");
     }
 
     private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
