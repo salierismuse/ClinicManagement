@@ -19,15 +19,27 @@ public partial class ReadAppointment : ContentPage
     {
         Shell.Current.GoToAsync("//MainPage");
     }
-    private void DeleteClicked(object sender, EventArgs e)
+    private async void DeleteClicked(object sender, EventArgs e)
     {
-        var appt = (sender as Button)?.CommandParameter as Appointment;
-        if (appt != null)
+        var button = sender as Button;
+        var appointment = button?.CommandParameter as Appointment;
+        if (appointment != null)
         {
-            AppointmentServiceProxy.Current.Delete(appt.Id);
+            AppointmentServiceProxy.Current.Delete(appointment.Id);
             viewModel.Refresh();
         }
     }
+
+    private async void EditClicked(object sender, EventArgs e)
+    {
+        var button = sender as Button;
+        var appointment = button?.CommandParameter as Appointment;
+        if (appointment != null)
+        {
+            await Shell.Current.GoToAsync("//Appointment", new Dictionary<string, object>
+            {
+                { "Appointment", appointment }
+            });
+        }
+    }
 }
-
-

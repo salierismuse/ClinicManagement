@@ -3,24 +3,61 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MedMaui.MainPage"
              NavigatedTo="ContentPage_NavigatedTo"
-             >
-             
+             BackgroundColor="{StaticResource Gray100}">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Label
-                Text="Medical System"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
-            <Button Text="Add/Update Doctor" Clicked="ReadClicked"/>
-            <Button Text="Add/Update Patient" Clicked="PatientClicked"/>
-            <Button Text="Add/Update Appointment" Clicked="AppointmentClicked"/>
-            <Button Text="Read/Delete Doctor" Clicked="ReadDClicked"/>
-            <Button Text="Read/Delete Patient" Clicked="ReadPClicked"/>
-            <Button Text="Read/Delete Appointment" Clicked="ReadAClicked"/>
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+            
+            <!-- Header -->
+            <VerticalStackLayout Grid.Row="0" Spacing="5">
+                <Label Text="Welcome to MedMaui" 
+                       FontSize="28" 
+                       FontAttributes="Bold" 
+                       TextColor="{StaticResource PrimaryDarkText}"
+                       HorizontalOptions="Center" />
+                <Label Text="Clinic Management System" 
+                       FontSize="16" 
+                       TextColor="{StaticResource Gray600}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Dashboard Grid -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+                
+                <!-- Doctor Section -->
+                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="White" CornerRadius="15" Padding="0" HasShadow="True" BorderColor="Transparent">
+                    <VerticalStackLayout Padding="20" Spacing="10">
+                        <Label Text="Doctors" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary}"/>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+                        <Button Text="Add Doctor" Clicked="ReadClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="8"/>
+                        <Button Text="Directory" Clicked="ReadDClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}" BorderWidth="1" CornerRadius="8"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Patient Section -->
+                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="White" CornerRadius="15" Padding="0" HasShadow="True" BorderColor="Transparent">
+                    <VerticalStackLayout Padding="20" Spacing="10">
+                        <Label Text="Patients" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary}"/>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+                        <Button Text="Add Patient" Clicked="PatientClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="8"/>
+                        <Button Text="Directory" Clicked="ReadPClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}" BorderWidth="1" CornerRadius="8"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Appointment Section -->
+                <Frame Grid.Row="1" Grid.ColumnSpan="2" BackgroundColor="White" CornerRadius="15" Padding="0" HasShadow="True" BorderColor="Transparent">
+                    <VerticalStackLayout Padding="20" Spacing="10">
+                        <Label Text="Appointments" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary}"/>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="Schedule New" Clicked="AppointmentClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="8"/>
+                            <Button Grid.Column="1" Text="View Calendar" Clicked="ReadAClicked" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}" BorderWidth="1" CornerRadius="8"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+        </Grid>
     </ScrollView>
 
 </ContentPage>

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace MedMaui.Views;
 
-public partial class PatientView : ContentPage
+public partial class PatientView : ContentPage, IQueryAttributable
 {
     // one note object bound to the two note <Entry>s
     public MedicalNotes NoteDraft
@@ -46,7 +46,7 @@ public partial class PatientView : ContentPage
         var hasContent = !string.IsNullOrWhiteSpace(NoteDraft?.Diagnoses)
                       || !string.IsNullOrWhiteSpace(NoteDraft?.Medication);
 
-        if (hasContent)
+        if (hasContent && NoteDraft != null)
         {
             if (patient.MedicalNotes.Count == 0)
             {
@@ -78,11 +78,29 @@ public partial class PatientView : ContentPage
         await Shell.Current.GoToAsync("//MainPage");
     }
 
+    private bool _isNew = true;
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.ContainsKey("Patient"))
+        {
+            var patient = query["Patient"] as Patient;
+            BindingContext = patient;
+            _isNew = false;
+        }
+    }
+
     private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
     {
-        // don’t clobber an existing patient if one is already bound
-        if (BindingContext is not Patient)
+        if (_isNew)
+        {
             BindingContext = new Patient();
+            NoteDraft = new MedicalNotes();
+        }
+        else
+        {
+            _isNew = true; // Reset for next time
+        }
 
         var p = (Patient)BindingContext;
 
@@ -91,9 +109,22 @@ public partial class PatientView : ContentPage
             // auto-load the first note into the two <Entry>s
             NoteDraft = p.MedicalNotes[0];
         }
-        else
+        else if (_isNew) // If it was new, we already set NoteDraft. If it was edit but no notes, we need new draft.
         {
-            NoteDraft = new MedicalNotes();
+             // Actually if it was edit and no notes, we want a blank draft but NOT added to patient yet.
+             // The original logic was:
+             // if (p.MedicalNotes != null && p.MedicalNotes.Count > 0) NoteDraft = p.MedicalNotes[0];
+             // else NoteDraft = new MedicalNotes();
+             
+             // If we are editing a patient with no notes, NoteDraft should be new.
+             // If we are adding a new patient, NoteDraft should be new.
+             
+             // So the original logic for NoteDraft is fine, we just need to ensure BindingContext is correct.
+        }
+        
+        if (p.MedicalNotes == null || p.MedicalNotes.Count == 0)
+        {
+             NoteDraft = new MedicalNotes();
         }
     }
 }

@@ -14,7 +14,7 @@ namespace Api.Medical.Controllers
         [HttpGet]
         public ActionResult<IEnumerable<Patient>> Get([FromQuery] string? query)
         {
-            var list = FakeDatabase.Patients.AsEnumerable();
+            var list = Filebase.Current.Patients.AsEnumerable();
             if (!string.IsNullOrWhiteSpace(query))
             {
                 var q = query.Trim();
@@ -29,7 +29,7 @@ namespace Api.Medical.Controllers
         [HttpGet("{id}", Name = "GetPatientById")]
         public ActionResult<Patient> GetById(int id)
         {
-            var patient = FakeDatabase.Patients.FirstOrDefault(p => p.Id == id);
+            var patient = Filebase.Current.Patients.FirstOrDefault(p => p.Id == id);
             if (patient == null) return NotFound();
             return Ok(patient);
         }
@@ -39,39 +39,31 @@ namespace Api.Medical.Controllers
         {
             if (patient == null) return BadRequest();
 
-            var maxId = FakeDatabase.Patients.Any() ? FakeDatabase.Patients.Max(p => p.Id) : 0;
-            patient.Id = maxId + 1;
-            FakeDatabase.Patients.Add(patient);
-
-            return CreatedAtAction(nameof(GetById), new { id = patient.Id }, patient);
+            var newPatient = Filebase.Current.AddOrUpdate(patient);
+            return CreatedAtAction(nameof(GetById), new { id = newPatient.Id }, newPatient);
         }
 
         [HttpPut("{id}")]
         public ActionResult<Patient> Put(int id, [FromBody] Patient patient)
         {
             if (patient == null) return BadRequest();
-            var existing = FakeDatabase.Patients.FirstOrDefault(p => p.Id == id);
+            
+            var existing = Filebase.Current.Patients.FirstOrDefault(p => p.Id == id);
             if (existing == null) return NotFound();
 
-            // update fields
-            existing.Name = patient.Name;
-            existing.Address = patient.Address;
-            existing.Birthday = patient.Birthday;
-            existing.Race = patient.Race;
-            existing.Gender = patient.Gender;
-            existing.MedicalNotes = patient.MedicalNotes ?? new List<MedicalNotes>();
+            // Ensure the ID is set correctly for the update
+            patient.Id = id;
+            var updated = Filebase.Current.AddOrUpdate(patient);
 
-            return Ok(existing);
+            return Ok(updated);
         }
 
         [HttpDelete("{id}")]
-        public ActionResult<Patient> Delete(int id)
+        public ActionResult Delete(int id)
         {
-            var existing = FakeDatabase.Patients.FirstOrDefault(p => p.Id == id);
-            if (existing == null) return NotFound();
-
-            FakeDatabase.Patients.Remove(existing);
-            return Ok(existing);
+            var success = Filebase.Current.Delete(id);
+            if (!success) return NotFound();
+            return Ok();
         }
     }
 }

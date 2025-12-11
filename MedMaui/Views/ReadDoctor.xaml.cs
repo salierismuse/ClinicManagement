@@ -25,8 +25,20 @@ public partial class ReadDoctor : ContentPage
         if (doctor != null)
         {
             DoctorServiceProxy.Current.Delete(doctor.Id);
-            // refresh viewmodel
             viewModel.Refresh();
+        }
+    }
+
+    private async void EditClicked(object sender, EventArgs e)
+    {
+        var button = sender as Button;
+        var doctor = button?.CommandParameter as Doctor;
+        if (doctor != null)
+        {
+            await Shell.Current.GoToAsync("//Doctor", new Dictionary<string, object>
+            {
+                { "Doctor", doctor }
+            });
         }
     }
 }

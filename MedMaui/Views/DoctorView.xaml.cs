@@ -3,7 +3,7 @@ using Library.Medical.Services;
 
 namespace MedMaui.Views;
 
-public partial class DoctorView : ContentPage
+public partial class DoctorView : ContentPage, IQueryAttributable
 {
 	public DoctorView()
 	{
@@ -25,9 +25,27 @@ public partial class DoctorView : ContentPage
         Shell.Current.GoToAsync("//MainPage");
     }
 
+    private bool _isNew = true;
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.ContainsKey("Doctor"))
+        {
+            BindingContext = query["Doctor"] as Doctor;
+            _isNew = false;
+        }
+    }
+
     private void ContentPage_NavigatedTo(object sender, NavigatedToEventArgs e)
     {
-        BindingContext = new Doctor();
+        if (_isNew)
+        {
+            BindingContext = new Doctor();
+        }
+        else
+        {
+            _isNew = true;
+        }
     }
 }
 

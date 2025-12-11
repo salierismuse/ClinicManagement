@@ -25,7 +25,7 @@
                                     <ColumnDefinition/>
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
-                                <Button Text="Edit" Grid.Column="0"/>
+                                <Button Text="Edit" Grid.Column="0" Clicked="EditClicked" CommandParameter="{Binding .}"/>
                                 <Button Text="Delete" Grid.Column="1" Clicked="DeleteClicked"  CommandParameter="{Binding .}"/>
                             </Grid>
                         </Grid>

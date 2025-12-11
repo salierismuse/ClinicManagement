@@ -63,10 +63,18 @@ namespace MedMaui.ViewModels
         public async Task CreateOrUpdatePatientAsync(Patient patient)
         {
             if (patient == null) return;
-            if (patient.Id <= 0)
-                await _patientApi.CreateAsync(patient);
-            else
-                await _patientApi.UpdateAsync(patient.Id, patient);
+            try
+            {
+                if (patient.Id <= 0)
+                    await _patientApi.CreateAsync(patient);
+                else
+                    await _patientApi.UpdateAsync(patient.Id, patient);
+            }
+            catch (Exception)
+            {
+                // Fallback to local proxy if API fails
+                PatientServiceProxy.Current.AddOrUpdate(patient);
+            }
 
             await LoadPatientsAsync();
         }
@@ -92,7 +100,7 @@ namespace MedMaui.ViewModels
             NotifyPropertyChanged(nameof(Patients));
         }
 
-        public Doctor SelectedDoctor { get; set; }
+        public Doctor? SelectedDoctor { get; set; }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -101,6 +109,6 @@ namespace MedMaui.ViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public Patient SelectedPatient { get; set; }
+        public Patient? SelectedPatient { get; set; }
     }
 }

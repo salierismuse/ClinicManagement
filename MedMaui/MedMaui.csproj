@@ -66,18 +66,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AndroidResource Remove="Library.Medical\Models\**" />
-	  <AndroidResource Remove="Library.Medical\Services\**" />
-	  <Compile Remove="Library.Medical\Models\**" />
-	  <Compile Remove="Library.Medical\Services\**" />
-	  <EmbeddedResource Remove="Library.Medical\Models\**" />
-	  <EmbeddedResource Remove="Library.Medical\Services\**" />
-	  <MauiCss Remove="Library.Medical\Models\**" />
-	  <MauiCss Remove="Library.Medical\Services\**" />
-	  <MauiXaml Remove="Library.Medical\Models\**" />
-	  <MauiXaml Remove="Library.Medical\Services\**" />
-	  <None Remove="Library.Medical.Models\**" />
-	  <None Remove="Library.Medical.Services\**" />
+	  <Compile Remove="Library.Medical\**" />
+	  <EmbeddedResource Remove="Library.Medical\**" />
+	  <MauiXaml Remove="Library.Medical\**" />
+	  <MauiCss Remove="Library.Medical\**" />
+	  <None Remove="Library.Medical\**" />
+	  <AndroidResource Remove="Library.Medical\**" />
 	</ItemGroup>
 
 	<ItemGroup>

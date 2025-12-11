@@ -37,4 +37,17 @@ public partial class ReadPatient : ContentPage
             await viewModel.DeletePatientAsync(patient.Id);
         }
     }
+
+    private async void EditClicked(object sender, EventArgs e)
+    {
+        var button = sender as Button;
+        var patient = button?.CommandParameter as Patient;
+        if (patient != null)
+        {
+            await Shell.Current.GoToAsync("//Patient", new Dictionary<string, object>
+            {
+                { "Patient", patient }
+            });
+        }
+    }
 }
